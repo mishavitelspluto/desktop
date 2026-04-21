@@ -1,0 +1,53 @@
+{
+  "name": "pluto-desktop",
+  "version": "1.0.0",
+  "description": "Pluto desktop app for macOS",
+  "main": "electron/dist/main.js",
+  "private": true,
+  "scripts": {
+    "build:ts": "tsc -p electron/tsconfig.json",
+    "dist": "npm run build:ts && electron-builder",
+    "dist:mac": "npm run build:ts && electron-builder --mac"
+  },
+  "author": "Pluto Insights Inc.",
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.0",
+    "electron-updater": "^6.8.3",
+    "typescript": "^5.0.0"
+  },
+  "build": {
+    "appId": "com.pluto.desktop",
+    "productName": "Pluto",
+    "files": [
+      "electron/dist/**/*",
+      "electron/splash.html"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": ["universal"]
+        }
+      ],
+      "icon": "electron/icon.png",
+      "category": "public.app-category.business",
+      "entitlements": "electron/entitlements.mac.plist",
+      "entitlementsInherit": "electron/entitlements.mac.plist",
+      "hardenedRuntime": true,
+      "gatekeeperAssess": false
+    },
+    "dmg": {
+      "artifactName": "Pluto.dmg"
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "mishavitelspluto",
+      "repo": "desktop"
+    }
+  }
+}
